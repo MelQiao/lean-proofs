@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["OpenQuantumProblem14.tough_error_models.variants.upper_bound"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,84 @@
+version: v0.4
+project:
+  name: "A block projection upper bound for quantum error-correcting codes"
+  description: >-
+    For each pair of natural numbers n and e with 1 ≤ e ≤ n² we construct
+    a complex e-dimensional subspace of the operators on ℂⁿ such that every
+    code satisfying the Knill–Laflamme condition for this subspace has
+    dimension at most ⌈n/e⌉. This bounds the dimension guaranteed uniformly
+    over all error spaces of that dimension. The argument uses coordinate
+    block projections and extends their span when some blocks are empty.
+  authors: [MelQiao]
+  responsible_maintainers: [MelQiao]
+  license: Apache-2.0
+classification:
+  arxiv: [quant-ph]
+  msc2020: [81P73]
+sources:
+  - title: "Tough error models"
+    type: other
+    id: https://oqp.iqoqi.oeaw.ac.at/tough-error-models
+    location: IQOQI Vienna, Open Quantum Problems, Problem 14, Background
+    relationship: formalizes
+    note: >-
+      We formalize the elementary upper bound in the background section.
+      The proof uses the projection construction and derives the dimension
+      bound directly from the algebraic correction condition.
+  - title: Some Open Problems in Quantum Information Theory
+    type: paper
+    id: https://arxiv.org/abs/quant-ph/0504166
+    location: Problem 14, page 46
+    relationship: background
+    contributors:
+      - name: O. Krüger
+        role: editor
+      - name: R. F. Werner
+        role: editor
+      - name: E. Knill
+        role: Problem 14 contact
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/OpenQuantumProblems/14.lean
+    relationship: adapts
+    note: >-
+      Source of the Hilbert space and operator abbreviations, the predicate
+      CorrectsErrors, the upper bound statement and the projection argument.
+  - id: https://github.com/MelQiao/formal-conjectures/blob/90d4c14a204bcb97009697e642fa2483d0a73717/FormalConjectures/OpenQuantumProblems/14.lean
+    relationship: adapts
+    note: Standalone port of our Lean proof in Formal Conjectures PR 10287.
+  - id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-15-000005&version=1
+    relationship: other
+    note: >-
+      This related work proves the Knill–Laflamme criterion. Here the
+      algebraic condition defines correction, as in the problem statement.
+      The target is a dimension bound. No code is imported from this entry.
+status:
+  scope: >-
+    We prove only the stated upper bound. The result supplies one error
+    space for each admissible pair. It does not determine the largest
+    guaranteed dimension, prove sharpness, or establish a lower bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4 and Mathlib
+  notes: >-
+    MelQiao directed the project and is responsible for the submission.
+    Codex wrote and checked the Lean proof, ported it to a standalone
+    project and prepared this metadata.
+fidelity:
+  divergences: >-
+    We use the concrete finite-dimensional complex Hilbert space ℂⁿ.
+    There is no hypothesis that the identity belongs to the error model.
+    Extending the span to dimension e covers the range n < e ≤ n² as well.
+    No operational channel-capacity theorem is assumed or proved.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    A separate agent checked the original PR proof. The review at
+    https://github.com/google-deepmind/formal-conjectures/pull/10287#pullrequestreview-6314641708
+    also reports a focused Lean check and requests registration.
+    No human verification of this standalone port is claimed.
