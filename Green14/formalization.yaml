@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: "A colouring ruling out W(3, 29) = 868"
+  description: >-
+    The mixed van der Waerden number W(3, 29) is the least interval length
+    forcing a red three-term or a blue 29-term arithmetic progression in
+    every red-blue colouring. An explicit colouring of the integers from 1
+    through 868 avoids both. We verify the certificate by intersecting
+    shifted bit masks for every possible positive common difference and
+    deduce that W(3, 29) cannot equal 868.
+  authors: [MelQiao]
+  responsible_maintainers: [MelQiao]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [05D10, 11B25]
+sources:
+  - title: A Linear Weight Transfer Rule for Local Search
+    authors: [Md Solimul Chowdhury, Cayden R. Codel, Marijn J. H. Heule]
+    type: paper
+    id: https://www.cs.cmu.edu/~mheule/publications/NFM23.pdf#page=13
+    location: NFM 2023, Section 6.3
+    relationship: formalizes
+    note: The formal target is the refutation of the conjectured equality for t = 29.
+  - title: "On the van der Waerden numbers w(2; 3, t)"
+    authors: [Tanbir Ahmed, Oliver Kullmann, Hunter Snevily]
+    type: paper
+    id: https://arxiv.org/abs/1102.5433
+    location: Table 2
+    relationship: background
+    note: The conjectured exact value gives the target of the refutation.
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/GreensOpenProblems/14.lean
+    relationship: adapts
+    note: >-
+      The target, W and the forcing set are from this statement file.
+      The two arithmetic progression definitions are from
+      FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean at the same revision.
+  - id: https://github.com/synsis/CanonLeanBridge/blob/b10f56d0302e4e408046146146df6645ed6a09c8/proofs/Green14_W3_LowerBounds/Bridge_Green14_W3_LowerBounds.lean#L544-L546
+    relationship: builds-on
+    note: Prepending a blue point to the 867-point cert_29 gives our 868-point certificate.
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/2a84e8d9a688953d79a389ca58b7091077e90f91/proofs/Green14.W_3_29_eq.lean
+    relationship: independent
+    note: >-
+      Earlier proof of exactly this target, located after developing the PR proof.
+      It uses the same colouring and a related bit-mask test, and proves the
+      stronger lower bound on the way. Here a hypothesized equality gives
+      nonemptiness directly. We claim no priority for the certificate or result.
+  - id: https://github.com/MelQiao/formal-conjectures/blob/4ae66a05025732ef8f343bcfba27b641a11088d7/FormalConjectures/GreensOpenProblems/14.lean
+    relationship: adapts
+    note: Standalone port of our proof in Formal Conjectures PR 10286.
+status:
+  scope: Only the disequality. No exact value, general growth bound or other case is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Mathlib, Python enumeration of progressions
+  notes: >-
+    MelQiao directed the project and is responsible for the submission.
+    Codex extended the certificate, wrote and tested the proof, prepared
+    the standalone port and drafted this metadata.
+fidelity:
+  divergences: >-
+    The paper reports a bound of at least 869. Only its consequence excluding
+    868 is the Lean target. The proof checks a witness directly without
+    reproducing the search or assuming the infimum is attained for an empty set.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    A separate agent checked the original PR proof. The review at
+    https://github.com/google-deepmind/formal-conjectures/pull/10286#pullrequestreview-6314623523
+    also reports a check of the colouring and requests registration.
+    No human verification of this standalone port is claimed.
