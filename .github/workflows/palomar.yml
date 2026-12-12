@@ -1,0 +1,27 @@
+name: Palomar mechanical check
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Lean project
+        required: true
+        type: choice
+        options:
+          - Green14
+          - OpenQuantum14
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: ${{ inputs.project == 'Green14' && 'green14check' || 'oqp0014check' }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"${{ inputs.project }}","comparator_config_path":"${{ inputs.project }}/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
