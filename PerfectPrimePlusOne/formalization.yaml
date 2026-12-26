@@ -1,0 +1,70 @@
+version: v0.4
+project:
+  name: Perfect one-factorizations of complete graphs of order one more than an odd prime
+  description: For every odd prime p there is a proper edge colouring of the complete graph on p
+    + 1 vertices in p colours such that any two colour classes have connected union. Each colour
+    class is a perfect matching, so each such union is a Hamiltonian cycle.
+  authors:
+  - MelQiao
+  responsible_maintainers:
+  - MelQiao
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C70
+sources:
+- title: One-Factorizations
+  type: book
+  id: Wallis, One-Factorizations (1997)
+  location: Chapter 16
+  relationship: formalizes
+  authors:
+  - W. D. Wallis
+- title: GK construction of perfect one-factorizations (P1FfamiliesJCTA)
+  type: paper
+  id: https://users.monash.edu.au/~iwanless/papers/P1FfamiliesJCTA.pdf#page=3
+  location: Section 1.1, GK construction
+  relationship: adapts
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/OneFactorization.lean
+  relationship: adapts
+  note: Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0.
+    The README links each target at the revision used for the type checks. The Lean headers record
+    source revisions.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/d759ab3b5eb692f23abd56a87f1004656cf2478a/reductions/wp-perfect-1-factorization-conjecture.R1.H2.R2.lean#L548
+  relationship: other
+  note: The cyclic_family construction in Open Math Agents already captures the core family. Here
+    the result uses the Formal Conjectures edge-colouring and graph connectivity definitions.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/1fda747d39831611e3fbb0497086f3cde310b85b/reductions/wp-perfect-1-factorization-conjecture.R1.lean#L49
+  relationship: other
+  note: Related cut criterion for connectivity.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  scope: This covers the prime-plus-one family, including p = 3. The general perfect one-factorization
+    conjecture remains outside the scope. The counts concern the solution. Challenge contains one
+    placeholder per selected theorem.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and Mathlib
+  notes: MelQiao directed the project. OpenAI Codex wrote the new Lean proofs, adapted source material,
+    checked the declarations and prepared the project files and metadata.
+fidelity:
+  divergences: Label the vertices by the prime field and one additional point. Colour a finite edge
+    by the sum of its ends and the edge from the extra point to x by 2x. This relabels the classical
+    construction. The two associated reflections compose to a nonzero translation. Its orbit and
+    the edges at the extra point establish connectivity.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Codex agents reviewed the component proofs. The packaged statements and solutions were
+    checked against the upstream types in separate Lean imports. No human review is claimed.

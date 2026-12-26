@@ -1,0 +1,12 @@
+-- Adapted module imports to the local Solution tree. See Solution/NOTICE.
+/-
+Copyright (c) 2026 Naganori Yamaguchi (https://github.com/n-yamaguchi-0729). All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Naganori Yamaguchi (assisted by OpenAI Codex)
+-/
+
+module
+
+public import Solution.Nyll.GaloisCohomology.Kummer.AbsoluteMuPTrivialization
+
+/-! The general field-theoretic implementation is maintained in GaloisCohomology. -/

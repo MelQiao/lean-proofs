@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: The exact number of colours for rainbow five-cycles
+  description: For all sufficiently large n, among simple graphs on n vertices with exactly ⌊n²/4⌋
+    + 1 edges, the least number of edge colours making every copy of the five-cycle rainbow is ⌊n/2⌋
+    + 3. Both the graph and colouring are chosen in the minimisation.
+  authors:
+  - MelQiao
+  responsible_maintainers:
+  - MelQiao
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C15
+sources:
+- title: Erdős problem 809
+  type: web page
+  id: https://www.erdosproblems.com/809
+  location: Five-cycle case
+  relationship: independently-proves
+- title: On a maximal anti-Ramsey conjecture of Burr, Erdős, Graham, and Sós
+  type: paper
+  id: https://arxiv.org/abs/2603.18952
+  location: Page 2, five-cycle formula
+  relationship: background
+  authors:
+  - Matija Bucić
+  - Kaizhe Chen
+  - Jie Ma
+- title: Maximal Antiramsey Graphs and the Strong Chromatic Number
+  type: paper
+  id: https://users.renyi.hu/~p_erdos/1989-10.pdf#page=6
+  location: Theorem 4.1 and the preceding discussion
+  relationship: background
+  authors:
+  - S. A. Burr
+  - P. Erdős
+  - R. L. Graham
+  - V. T. Sós
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/809.lean
+  relationship: adapts
+  note: Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0.
+    The README links each target at the revision used for the type checks. The Lean headers record
+    source revisions.
+- id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-30-000004&version=1
+  relationship: other
+  note: This related result concerns cycles of length at least seven.
+- id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-09-000006&version=1
+  relationship: other
+  note: This related result concerns cycles of length at least seven.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  scope: This concerns five-cycles only. It does not assert a threshold for small n or an asymptotic
+    formula for longer odd cycles. The counts concern the solution. Challenge contains one placeholder
+    per selected theorem.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and Mathlib
+  notes: MelQiao directed the project. OpenAI Codex wrote the new Lean proofs, adapted source material,
+    checked the declarations and prepared the project files and metadata.
+fidelity:
+  divergences: For the upper bound add an edge on the larger side of a balanced complete bipartite
+    graph. For the converse, a neighbourhood estimate and a maximum cut leave very few exceptional
+    edges. Counting forced colours across the cut gives the lower bound, and the construction ensures
+    that the infimum ranges over a nonempty set. The proof is a reconstruction of the known result
+    attributed to Erdős and Simonovits.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Codex agents reviewed the component proofs. The packaged statements and solutions were
+    checked against the upstream types in separate Lean imports. No human review is claimed.

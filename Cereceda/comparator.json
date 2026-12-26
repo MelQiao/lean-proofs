@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CerecedaMany.cereceda_conjecture.variants.many_colours",
+    "CerecedaPolynomial.cereceda_conjecture.variants.polynomial"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

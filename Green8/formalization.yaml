@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: Schur triple removal in integer intervals and a Behrend lower bound
+  description: For every η > 0 there exists ε > 0 such that a subset of [1,N] with at most εN² ordered
+    solutions to x + y = z can be made sum-free by deleting at most ηN elements, for every positive
+    integer N. For arbitrarily large N, some sets with at most N solutions still require at least
+    N exp(−C√log N) deletions for an absolute C > 0.
+  authors:
+  - MelQiao
+  responsible_maintainers:
+  - MelQiao
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 11B30
+sources:
+- title: A Szemerédi-type regularity lemma in abelian groups, with applications
+  type: paper
+  id: https://arxiv.org/abs/math/0310476
+  location: Corollary 1.6 and Section 7
+  relationship: adapts
+  authors:
+  - Ben Green
+- title: On sets of integers which contain no three terms in arithmetical progression
+  type: paper
+  id: https://doi.org/10.1073/pnas.32.12.331
+  location: Progression-free sets, via Mathlib
+  relationship: background
+  authors:
+  - Felix A. Behrend
+- title: A combinatorial proof of the Removal Lemma for Groups
+  type: paper
+  id: https://arxiv.org/abs/0804.4847
+  location: Triangle removal argument
+  relationship: background
+  authors:
+  - Daniel Král’
+  - Oriol Serra
+  - Lluís Vena
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/8.lean
+  relationship: adapts
+  note: Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0.
+    The README links each target at the revision used for the type checks. The Lean headers record
+    source revisions.
+- id: https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/7d4eaab86231d7713825c2097e1280beb2075930/FormalConjecturesProofs/Erdos748CameronErdosFC.lean#L1031
+  relationship: other
+  note: The internal schur_removal lemma already gives a qualitative removal result after a threshold
+    adjustment.
+- id: https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1b6a767a78688d7b6eec732ea62e65cc127d3fb7/FormalConjecturesProofs/Erdos877MaximalSumFreeFC.lean#L2129
+  relationship: other
+  note: The internal green_sumfree_removal lemma also overlaps the qualitative statement. The second
+    selected theorem here is a quantitative lower bound.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  scope: Repeated summands count. The two bounds leave open the inverse logarithmic rate in Green’s
+    problem 8. The counts concern the solution. Challenge contains one placeholder per selected
+    theorem.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and Mathlib
+  notes: MelQiao directed the project. OpenAI Codex wrote the new Lean proofs, adapted source material,
+    checked the declarations and prepared the project files and metadata.
+fidelity:
+  divergences: Translate a maximal family of coordinatewise disjoint solutions into edge-disjoint
+    triangles in a tripartite graph and apply triangle removal. For the lower bound take a progression-free
+    set S in [2n,3n) and adjoin its doubles. Every solution then has the form x + x = 2x. The pairs
+    are disjoint and each forces a deletion. This argument works directly in an integer interval.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Codex agents reviewed the component proofs. The packaged statements and solutions were
+    checked against the upstream types in separate Lean imports. No human review is claimed.

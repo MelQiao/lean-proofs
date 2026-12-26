@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KoldobskyLower.koldobsky_discrete_slicing_lower_bound",
+    "KoldobskyUpper.koldobsky_discrete_slicing_freyer_henk"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

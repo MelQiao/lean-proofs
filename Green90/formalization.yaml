@@ -1,0 +1,62 @@
+version: v0.4
+project:
+  name: The logarithmic cutoff for almost affine invariance over prime fields
+  description: For a positive integer cutoff K(p), consider all affine maps x ↦ ax + b modulo a
+    prime p with integer coefficients of absolute value at most K(p) and p not dividing a. If K(p)
+    = o(log p), one can choose sets of density tending to 1/2 whose maximum symmetric difference
+    with their images is o(p). Conversely, for any c > 0, some ε > 0 works for all sufficiently
+    large primes. At cutoffs at least c log p, every set within ε of half density has maximum error
+    greater than εp.
+  authors:
+  - MelQiao
+  responsible_maintainers:
+  - MelQiao
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 11B30
+sources:
+- title: 'Almost Affine Invariance Over Prime Fields: Green Problem 90'
+  type: paper
+  id: https://arxiv.org/abs/2605.13454
+  location: Propositions 2.1 and 3.1
+  relationship: adapts
+  authors:
+  - Jie Ma
+  - Quanyu Tang
+  - Max Wenqiang Xu
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/90.lean
+  relationship: adapts
+  note: Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0.
+    The README links each target at the revision used for the type checks. The Lean headers record
+    source revisions.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  scope: The two selected propositions give the construction and the uniform obstruction. Both limits
+    in the construction refer to the same family of sets along the primes. The counts concern the
+    solution. Challenge contains one placeholder per selected theorem.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and Mathlib
+  notes: MelQiao directed the project. OpenAI Codex wrote the new Lean proofs, adapted source material,
+    checked the declarations and prepared the project files and metadata.
+fidelity:
+  divergences: The construction uses deterministic greedy unions in place of random majority voting.
+    The obstruction tracks changes of Fourier mass under multiplication by small primes using truncated
+    valuations. The two proofs retain separate namespaces with definitionally equal error functions.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Codex agents reviewed the component proofs. The packaged statements and solutions were
+    checked against the upstream types in separate Lean imports. No human review is claimed.

@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: Unit distances among disjoint translates of a planar convex set
+  description: Take n pairwise disjoint translates of a single nonempty compact convex set in the
+    Euclidean plane. Count unordered pairs whose minimum distance is one. The supremum over all
+    such configurations is O(n^(4/3)), uniformly in the convex set. The set may be a point or a
+    segment.
+  authors:
+  - MelQiao
+  responsible_maintainers:
+  - MelQiao
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  msc2020:
+  - 52C10
+sources:
+- title: Variations on the theme of repeated distances
+  type: paper
+  id: https://doi.org/10.1007/BF02122780
+  location: 1990, upper bound for disjoint translates
+  relationship: independently-proves
+  authors:
+  - Paul Erdős
+  - János Pach
+- title: Erdős problem 956
+  type: web page
+  id: https://www.erdosproblems.com/956
+  location: Upper bound
+  relationship: background
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/956.lean
+  relationship: adapts
+  note: Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0.
+    The README links each target at the revision used for the type checks. The Lean headers record
+    source revisions.
+- id: https://github.com/rbethencourt/erdos-1085-unit-distances-proof/tree/4b7cb0ba0856dcfec5817d2fc30ac48b666b3968
+  relationship: adapts
+  note: Three modules adapt Ryan Bethencourt’s crossing machinery under Apache 2.0. File headers
+    record the changes.
+- id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-04-000008&version=1
+  relationship: other
+  note: The selected results there concern lower bounds.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  scope: This is the Erdős–Pach upper bound. The lower bounds for problem 956 are separate results.
+    The counts concern the solution. Challenge contains one placeholder per selected theorem.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and Mathlib
+  notes: MelQiao directed the project. OpenAI Codex wrote the new Lean proofs, adapted source material,
+    checked the declarations and prepared the project files and metadata.
+fidelity:
+  divergences: The displacement between centres lies on the boundary of the difference body enlarged
+    by the unit disk. A packing argument splits the centres into at most 26 classes. Within each
+    class the relevant upper boundary curves cross at most once per pair. The crossing estimate
+    and an endpoint count give 131 n^(4/3) for n ≥ 1. The proof adapts Ryan Bethencourt’s crossing
+    tools from the point case.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Codex agents reviewed the component proofs. The packaged statements and solutions were
+    checked against the upstream types in separate Lean imports. No human review is claimed.

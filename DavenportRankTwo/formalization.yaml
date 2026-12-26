@@ -1,0 +1,62 @@
+version: v0.4
+project:
+  name: The Davenport constant of a product of two cyclic groups
+  description: For positive integers m and n with m dividing n, the Davenport constant of Cₘ × Cₙ
+    equals m + n − 1. This is the least length forcing a nonempty zero-sum subsequence in every
+    sequence of at least that length. Repetitions are allowed.
+  authors:
+  - MelQiao
+  responsible_maintainers:
+  - MelQiao
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B30
+sources:
+- title: A combinatorial problem on finite Abelian groups, II
+  type: paper
+  id: https://doi.org/10.1016/0022-314X(69)90037-7
+  location: Corollary 1.1
+  relationship: independently-proves
+  authors:
+  - John E. Olson
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper/DavenportConstantRankThree.lean
+  relationship: adapts
+  note: Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0.
+    The README links each target at the revision used for the type checks. The Lean headers record
+    source revisions.
+- id: https://github.com/manthedan/lonely-runner-formal/blob/4e96069969e18d8c33ce60f6c7a7a7c1615c28e1/uniform-count/Solution.lean#L101
+  relationship: independent
+  note: Daniel Dubats’ plane_disjoint at ℓ = 1 implies the upper bound. This project also proves
+    the matching lower bound, the sublist conversion and the minimum equality.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  scope: The equality includes m = 1 and the trivial group. The rank-three problem remains outside
+    the scope. The counts concern the solution. Challenge contains one placeholder per selected
+    theorem.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and Mathlib
+  notes: MelQiao directed the project. OpenAI Codex wrote the new Lean proofs, adapted source material,
+    checked the declarations and prepared the project files and metadata.
+fidelity:
+  divergences: Chevalley–Warning produces zero-sum blocks modulo a prime. Strong induction on the
+    first modulus gives the upper bound and a witness for the defining infimum. Repeating the two
+    coordinate generators m − 1 and n − 1 times gives the lower bound. The proof converts selected
+    indices to sublists while retaining repeated values.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Codex agents reviewed the component proofs. The packaged statements and solutions were
+    checked against the upstream types in separate Lean imports. No human review is claimed.

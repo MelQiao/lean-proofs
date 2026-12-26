@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LPZPlane.erdos_1208.variants.upper_bound_plane_lpz",
+    "LPZPlane.erdos_1208.variants.planar_exponent"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

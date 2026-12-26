@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: Lower and upper bounds in the discrete slicing problem
+  description: For a compact origin-symmetric convex body K in dimension n ≥ 2 whose integer points
+    span the ambient space, compare the lattice point count in K with the count in a central hyperplane
+    section multiplied by vol(K)^(1/n). Some bodies require a factor at least n/(2e) for every section.
+    For every admissible body some section suffices with a factor C n³(log n)² for an absolute C.
+  authors:
+  - MelQiao
+  responsible_maintainers:
+  - MelQiao
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  msc2020:
+  - 52C07
+sources:
+- title: A discrete version of Koldobsky's slicing inequality
+  type: paper
+  id: https://arxiv.org/abs/1511.02702
+  location: Unit cross-polytope example, pp. 7 and 11
+  relationship: formalizes
+  authors:
+  - Matthew Alexander
+  - Martin Henk
+  - Artem Zvavitch
+- title: Polynomial bounds in Koldobsky's discrete slicing problem
+  type: paper
+  id: https://arxiv.org/abs/2303.15976
+  location: Corollary 1.2
+  relationship: independently-proves
+  authors:
+  - Ansgar Freyer
+  - Martin Henk
+- title: A note on Koldobsky's lattice slicing inequality
+  type: paper
+  id: https://arxiv.org/abs/1608.04945
+  location: Theorem 3.1
+  relationship: background
+  authors:
+  - Oded Regev
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper/KoldobskyDiscreteSlicing.lean
+  relationship: adapts
+  note: Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0.
+    The README links each target at the revision used for the type checks. The Lean headers record
+    source revisions.
+- id: https://github.com/lluiseriksson/koldobsky-discrete-slicing-bounds/tree/57401252b8415094efb7c86d0e15d93f6efa2868
+  relationship: other
+  note: The accompanying manuscript states a cubic estimate. Its Lean files concern auxiliary discrete
+    results.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  scope: The project proves the two stated bounds. It leaves open whether a linear upper bound holds.
+    The counts concern the solution. Challenge contains one placeholder per selected theorem.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and Mathlib
+  notes: MelQiao directed the project. OpenAI Codex wrote the new Lean proofs, adapted source material,
+    checked the declarations and prepared the project files and metadata.
+fidelity:
+  divergences: The lower bound uses the unit cross-polytope. The upper proof adapts a lattice argument
+    inspired by Regev. Intermediate bounds give an n³ factor, but the selected statement retains
+    the logarithm in the Freyer–Henk corollary. No priority claim is made for removing the logarithm.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Codex agents reviewed the component proofs. The packaged statements and solutions were
+    checked against the upstream types in separate Lean imports. No human review is claimed.
