@@ -1,0 +1,68 @@
+version: v0.4
+project:
+  name: Balanced edge colourings avoiding rainbow cliques for odd numbers of colours
+  description: >-
+    Let ℓ be an odd integer at least three and let k be a positive integer.
+    The complete graph on (ℓ + 1)^k vertices admits an edge colouring with
+    ℓ colours such that each vertex sees each colour exactly
+    ((ℓ + 1)^k − 1) / ℓ times. No clique of size ⌊√ℓ + 7/2⌋ has all its
+    edges coloured differently. This formalizes Theorem 3.3 of Axenovich
+    and Clemen.
+  authors: [MelQiao]
+  responsible_maintainers: [MelQiao]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C15, 05C55]
+sources:
+  - title: "Rainbow subgraphs in edge-colored complete graphs: answering two questions by Erdős and Tuza"
+    authors: [Maria Axenovich, Felix Christian Clemen]
+    type: paper
+    id: https://arxiv.org/abs/2209.13867
+    location: Theorem 3.3, page 5 of the preprint
+    relationship: formalizes
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/ErdosProblems/811.lean#L92
+    relationship: adapts
+    note: >-
+      The theorem statement and IsBalanced are adapted from this file.
+      IsRainbow comes from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean
+      at the same revision.
+  - id: https://github.com/google-deepmind/formal-papers-2023/blob/b88130070ffb844bc77a5c0ce553e87c8954dea7/arxiv/2303.15476/Papers/arxiv_2303_15476/MainResults.lean#L64
+    relationship: independent
+    note: >-
+      The Clemen–Wagner development includes a related general product result.
+      This project implements the product independently and imports only Mathlib.
+  - id: https://github.com/KitaKen1/erdos-811-lean/blob/29f46d7c94de99e802dfe50e610e655617c65d54/lean4web/Erdos811Lean4WebSingle.lean#L3177
+    relationship: independent
+    note: >-
+      Kenta Kitamura formalized a weak Sidon bound for the same base
+      colouring and related product lemmas. Our Lean implementation
+      independently counts retained differences and establishes the floor
+      threshold for every odd palette size at least three and every positive
+      exponent.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  scope: The odd-colour construction only. The classification in Erdős problem 811 remains open.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4 and Mathlib
+  notes: >-
+    MelQiao directed the project. A Codex agent wrote the Lean formalization.
+    The coordinating agent prepared the project files and metadata.
+fidelity:
+  divergences: >-
+    The proof uses the base colouring from equation (1) and the product
+    construction in Lemma 2.2. A direct count of differences replaces the
+    cited Sidon set bounds. The statement retains the same floor and
+    covers every positive exponent without an extra size hypothesis.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    A separate Codex agent checked the statement against the source,
+    rebuilt the proof and inspected its axioms. No human review is claimed.
