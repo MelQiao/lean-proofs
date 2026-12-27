@@ -1,0 +1,85 @@
+name = "green78_open"
+defaultTargets = ["Challenge", "LocalGrowth"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "v4.36.0"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Reduction"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Annulus"
+
+[[lean_lib]]
+name = "Expansion"
+
+[[lean_lib]]
+name = "Height"
+
+[[lean_lib]]
+name = "DoubleCoset"
+
+[[lean_lib]]
+name = "Subgroups"
+
+[[lean_lib]]
+name = "Approximate"
+
+[[lean_lib]]
+name = "Regroup"
+
+[[lean_lib]]
+name = "Slices"
+
+[[lean_lib]]
+name = "AxisTube"
+
+[[lean_lib]]
+name = "Geometric"
+
+[[lean_lib]]
+name = "Chord"
+
+[[lean_lib]]
+name = "MetricCover"
+
+[[lean_lib]]
+name = "Directions"
+
+[[lean_lib]]
+name = "AnnularGap"
+
+[[lean_lib]]
+name = "Nearest"
+
+[[lean_lib]]
+name = "Concentration"
+
+[[lean_lib]]
+name = "Chart"
+
+[[lean_lib]]
+name = "VolumeComparison"
+
+[[lean_lib]]
+name = "Transport"
+
+[[lean_lib]]
+name = "LocalGrowth"

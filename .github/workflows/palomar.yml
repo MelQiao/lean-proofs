@@ -10,6 +10,7 @@ on:
           - Green14
           - OpenQuantum14
           - Erdos811
+          - Green78Open
 
 permissions:
   contents: read
@@ -21,7 +22,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-      request_id: ${{ inputs.project == 'Erdos811' && 'erdos811full' || inputs.project == 'Green14' && 'green14check' || 'oqp0014check' }}
+      request_id: ${{ inputs.project == 'Green78Open' && 'green078open' || inputs.project == 'Erdos811' && 'erdos811full' || inputs.project == 'Green14' && 'green14check' || 'oqp0014check' }}
       mode: full
       execution_profile: palomar-standard-v1
       options: >-

@@ -1,0 +1,79 @@
+version: v0.4
+project:
+  name: Measure doubling of small open sets in SO(3)
+  description: >-
+    Write μ for normalized Haar measure on the rotation group SO(3).
+    For every ε > 0 there is a δ > 0 such that every open set A of
+    measure less than δ satisfies μ(AA) ≥ (4 − ε)μ(A). Here AA consists
+    of all products of two elements of A. The bound includes the empty set.
+  authors: [MelQiao]
+  responsible_maintainers: [MelQiao]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GR, math.CO]
+  msc2020: [22C05, 28C10]
+sources:
+  - title: Measure doubling of small sets in SO(3,ℝ)
+    authors: [Yifan Jing, Chieu-Minh Tran, Ruixiang Zhang]
+    type: paper
+    id: https://arxiv.org/abs/2304.09619
+    location: Theorems 1.1 and 10.4
+    relationship: adapts
+    note: >-
+      Theorem 1.1 prints a strict inequality. We follow Green's non-strict
+      formulation, including equality for the empty set. For positive
+      measure the bound at ε/2 implies the strict inequality at ε.
+  - title: Minimal doubling for small subsets in compact Lie groups
+    authors: [Simon Machado]
+    type: paper
+    id: https://arxiv.org/abs/2401.14062v5
+    relationship: adapts
+    note: We specialize the geometric argument to SO(3) and pass to open sets.
+  - title: 100 open problems
+    authors: [Ben Green]
+    type: paper
+    id: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.78
+    location: Problem 78
+    relationship: background
+  - title: Minimal and nearly minimal measure expansions in connected unimodular groups
+    authors: [Yifan Jing, Chieu-Minh Tran]
+    type: paper
+    id: https://arxiv.org/abs/2006.01824
+    relationship: background
+    note: The compact-set modules use the translated-overlap pseudometric.
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/78.lean#L53
+    relationship: adapts
+    note: The rotation group definition and the main statement come from The Formal Conjectures Authors under Apache 2.0.
+  - id: https://github.com/MelQiao/lean-proofs/tree/ea0ab1ec82973075f0a8ec7293263f004931c799/Green78Compact
+    relationship: builds-on
+    note: The six Solution modules are shared with this compact-set project. The two projects compare different declarations.
+  - id: https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+    relationship: builds-on
+    note: The proof imports results on optimal transport, interpolation and determinants from Tau Ceti.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  scope: >-
+    Counts refer to the solution. Challenge contains one intentional placeholder.
+    The strong Breuillard–Green conjecture and equality cases are outside the claim.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.36.0, Mathlib and Tau Ceti
+  notes: >-
+    MelQiao directed the project. OpenAI Codex agents adapted the statement,
+    wrote the Lean proofs, prepared the submission files and performed checks.
+fidelity:
+  divergences: >-
+    We follow Machado's geometric approach instead of reproducing the model-theoretic
+    argument of Jing, Tran and Zhang. We prove the open-set bound for SO(3) only.
+    There are no extra hypotheses on A or μ beyond the stated ones.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    A separate Codex agent checked the original theorem, rebuilt the Lean proof
+    and inspected its axioms. No human review is claimed.

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "LocalGrowth",
+  "theorem_names": ["Green78Cover.green_78"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
