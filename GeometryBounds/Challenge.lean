@@ -16,7 +16,14 @@ limitations under the License.
 
 module
 
-public import Mathlib
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Order.Filter.AtTopBot.Defs
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
 # Planar distances and lattice sections
