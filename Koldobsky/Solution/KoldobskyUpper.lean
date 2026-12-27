@@ -15,6 +15,7 @@ limitations under the License.
 -/
 module
 
+public import Solution.KoldobskyLower
 public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.Analysis.Convex.Combination
@@ -72,15 +73,7 @@ open scoped Pointwise
 
 namespace KoldobskyUpper
 
-/-- The standard integer lattice $\mathbb{Z}^n \subset \mathbb{R}^n$. -/
-def intLattice (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
-  Set.range fun z : Fin n → ℤ => WithLp.toLp 2 fun i => (z i : ℝ)
-
-/-- The central hyperplane $y^\perp = \{x \in \mathbb{R}^n : \langle x, y \rangle = 0\}$
-orthogonal to $y$. -/
-def centralHyperplane {n : ℕ} (y : EuclideanSpace ℝ (Fin n)) :
-    Set (EuclideanSpace ℝ (Fin n)) :=
-  {x | inner ℝ x y = 0}
+export KoldobskyLower (intLattice centralHyperplane)
 
 variable {n : ℕ}
 

@@ -50,6 +50,15 @@ related_formalizations:
   relationship: other
   note: The accompanying manuscript states a cubic estimate. Its Lean files concern auxiliary discrete
     results.
+- id: https://github.com/aadrianvv/kiwi-math-slopdrop/blob/e89d4a3912c078e21f8fd5851885930fe3a0ffa6/formalization/KiwiLean/R193DiscreteSlicingLower.lean#L667-L679
+  relationship: other
+  note: KiwiLean.R193.discreteSlicingLowerBound_real gives the same n/(2e) lower bound for the
+    unit cross-polytope in codimension one using finite sets of lattice points in real coordinates.
+- id: https://github.com/aadrianvv/kiwi-math-slopdrop/blob/e89d4a3912c078e21f8fd5851885930fe3a0ffa6/formalization/KiwiLean/R193ReverseVolumeSupplier.lean#L32-L43
+  relationship: other
+  note: KiwiLean.R193ReverseVolumeSupplier.lattice_slice gives a stronger linear upper bound
+    for the standard lattice in codimension one. Its interior assumption follows here from
+    convexity, symmetry and the spanning hypothesis.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -57,7 +66,9 @@ status:
   - propext
   - Classical.choice
   - Quot.sound
-  scope: The project proves the two stated bounds. It leaves open whether a linear upper bound holds.
+  scope: This project proves the linear lower bound and the Freyer–Henk polynomial upper bound
+    for the standard integer lattice. It does not prove a linear upper bound. The comparison
+    with KiwiLean R193 is based on source inspection. No KiwiLean code is imported or rebuilt.
     The counts concern the solution. Challenge contains one placeholder per selected theorem.
 automation:
   methods:

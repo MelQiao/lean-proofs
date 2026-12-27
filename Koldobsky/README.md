@@ -2,7 +2,7 @@
 
 For a compact origin-symmetric convex body K in dimension n ≥ 2 whose integer points span the ambient space, compare the lattice point count in K with the count in a central hyperplane section multiplied by vol(K)^(1/n). Some bodies require a factor at least n/(2e) for every section. For every admissible body some section suffices with a factor C n³(log n)² for an absolute C.
 
-The project proves the two stated bounds. It leaves open whether a linear upper bound holds.
+This project proves the two bounds above for the standard integer lattice. It does not prove a linear upper bound. Both results overlap with KiwiLean R193, as detailed below.
 
 ## Argument
 
@@ -23,6 +23,11 @@ The lower bound uses the unit cross-polytope. The upper proof adapts a lattice a
 
 - [google-deepmind](<https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper/KoldobskyDiscreteSlicing.lean>) · Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0. The README links each target at the revision used for the type checks. The Lean headers record source revisions.
 - [lluiseriksson](<https://github.com/lluiseriksson/koldobsky-discrete-slicing-bounds/tree/57401252b8415094efb7c86d0e15d93f6efa2868>) · The accompanying manuscript states a cubic estimate. Its Lean files concern auxiliary discrete results.
+
+KiwiLean R193 covers both bounds in a more general setting. This comparison is based on the linked source files. This project neither imports nor rebuilds KiwiLean.
+
+- [`KiwiLean.R193.discreteSlicingLowerBound_real`](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/e89d4a3912c078e21f8fd5851885930fe3a0ffa6/formalization/KiwiLean/R193DiscreteSlicingLower.lean#L667-L679) gives the same n/(2e) obstruction for the unit cross-polytope when the codimension is one. Its statement uses finite sets of lattice points in real coordinates.
+- [`KiwiLean.R193ReverseVolumeSupplier.lattice_slice`](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/e89d4a3912c078e21f8fd5851885930fe3a0ffa6/formalization/KiwiLean/R193ReverseVolumeSupplier.lean#L32-L43) gives a stronger linear factor of 6 · 2¹⁶ n for the standard lattice in codimension one, by the definition of [`latticeVolumeScale`](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/e89d4a3912c078e21f8fd5851885930fe3a0ffa6/formalization/KiwiLean/R193ArbitraryModerate.lean#L32-L35). Its interior assumption follows here because K contains the symmetric convex hull of a basis of lattice points. The linear bound implies the stated Freyer–Henk estimate for n ≥ 2.
 
 ## Verification
 

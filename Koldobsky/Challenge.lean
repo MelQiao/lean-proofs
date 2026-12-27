@@ -79,15 +79,7 @@ open MeasureTheory
 
 namespace KoldobskyUpper
 
-/-- The standard integer lattice $\mathbb{Z}^n \subset \mathbb{R}^n$. -/
-def intLattice (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
-  Set.range fun z : Fin n → ℤ => WithLp.toLp 2 fun i => (z i : ℝ)
-
-/-- The central hyperplane $y^\perp = \{x \in \mathbb{R}^n : \langle x, y \rangle = 0\}$
-orthogonal to $y$. -/
-def centralHyperplane {n : ℕ} (y : EuclideanSpace ℝ (Fin n)) :
-    Set (EuclideanSpace ℝ (Fin n)) :=
-  {x | inner ℝ x y = 0}
+export KoldobskyLower (intLattice centralHyperplane)
 
 /-- **Unconditional polynomial upper bound (Freyer–Henk, 2024).**
 There exists an absolute constant $C > 0$ such that for every dimension $n \ge 2$ and every
