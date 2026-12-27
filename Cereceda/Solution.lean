@@ -18,4 +18,4 @@ module
 public import Solution.CerecedaMany
 public import Solution.CerecedaPolynomial
 
-/-! Both proofs use the independent namespaces of their respective statements. -/
+/-! The theorems use separate namespaces and share the same definitions. -/

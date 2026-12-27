@@ -15,12 +15,7 @@ limitations under the License.
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Tactic.Ring
-public import Mathlib.Data.Fintype.Card
+public import Solution.CerecedaMany
 
 /-!
 # The polynomial bound for Cereceda's conjecture
@@ -28,7 +23,7 @@ public import Mathlib.Data.Fintype.Card
 Adapted from google-deepmind/formal-conjectures at
 `685248b9d6c7d694d8f07fa39723ebd7d4c32768`, FormalConjectures/Wikipedia/CerecedaConjecture.lean and
 FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Degeneracy.lean.
-The definitions and single target are copied into an independent namespace.
+This proof uses the definitions from the many-colours bound.
 
 [BH19] Nicolas Bousquet and Marc Heinrich,
 [A polynomial version of Cereceda's conjecture](https://arxiv.org/abs/1903.05619),
@@ -41,33 +36,14 @@ open SimpleGraph
 
 namespace CerecedaPolynomial
 
-open scoped Classical in
-/-- The neighbours of `v` lying inside `s`. -/
-noncomputable def neighborsWithin {V : Type*} (H : SimpleGraph V) (s : Finset V) (v : V) :
-    Finset V := s.filter (H.Adj v)
-
-/-- `H` is `r`-degenerate when every induced subgraph has a vertex of degree at most `r`, that is,
-every nonempty vertex set contains a vertex with at most `r` neighbours inside it. -/
-def IsDegenerate {V : Type*} (H : SimpleGraph V) (r : ℕ) : Prop :=
-  ∀ s : Finset V, s.Nonempty → ∃ v ∈ s, (neighborsWithin H s v).card ≤ r
+export CerecedaMany (neighborsWithin IsDegenerate IsProper ReachableIn)
 
 variable {V : Type*}
-
-/-- `α` is a proper colouring of `G`. -/
-def IsProper (G : SimpleGraph V) {ℓ : ℕ} (α : V → Fin ℓ) : Prop :=
-  ∀ u v, G.Adj u v → α u ≠ α v
-
-/-- The proper colourings `α` and `β` of `G` are joined by at most `m` recolouring steps: there
-is a sequence of `m + 1` proper colourings from `α` to `β` in which consecutive colourings differ
-at no more than one vertex. -/
-def ReachableIn (G : SimpleGraph V) {ℓ : ℕ} (α β : V → Fin ℓ) (m : ℕ) : Prop :=
-  ∃ f : Fin (m + 1) → V → Fin ℓ, f 0 = α ∧ f (Fin.last m) = β ∧ (∀ i, IsProper G (f i)) ∧
-    ∀ i : Fin m, ∀ u v, f i.castSucc u ≠ f i.succ u → f i.castSucc v ≠ f i.succ v → u = v
 
 /-!
 We specialize BH19, Lemmas 7–11, to one spare colour. The trace, list-colouring,
 greedy and blocking arguments are adapted from the local companion proof in
-`CerecedaMany/Solution.lean`. Here we induct on a palette `P` inside the fixed
+`Solution/CerecedaMany.lean`. Here we induct on a palette `P` inside the fixed
 ambient colour type. A feasible assignment using just two colours has no edges.
 For each extra colour the cost per vertex grows by a factor of at most `20n`.
 -/

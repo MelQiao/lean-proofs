@@ -1,6 +1,6 @@
 # Two bounds for single-vertex recolouring of degenerate graphs
 
-For an n-vertex d-degenerate graph, any two proper ℓ-colourings can be joined through proper colourings by changing at most one vertex per step. When 2ℓ ≥ 3d + 3 the proof gives at most 21n² steps. With d + 2 colours it gives at most 20ᵈ n^(d+1) steps.
+In each of the following two cases, any two proper ℓ-colourings of an n-vertex d-degenerate graph can be joined through proper colourings by changing at most one vertex per step. When 2ℓ ≥ 3d + 3 the proof gives at most 21n² steps. With d + 2 colours it gives at most 20ᵈ n^(d+1) steps.
 
 The second bound has degree d + 1. A quadratic bound with d + 2 colours for every d remains outside these results.
 
