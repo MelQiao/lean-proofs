@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos593Odd.erdos_593.variants.graph_case_no_odd_cycle",
+    "Erdos576Lower.erdos_576.variants.lower_bound",
+    "DavenportRankTwo.davenport_constant_rank_three.variants.rank_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

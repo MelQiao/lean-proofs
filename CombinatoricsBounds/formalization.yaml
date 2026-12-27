@@ -1,0 +1,111 @@
+version: v0.4
+project:
+  name: Forbidden graph configurations and zero-sum subsequences
+  description: For every odd k ≥ 3, a graph of chromatic number ℵ₁ exists with no homomorphism from
+    the k-cycle. For each ε > 0, the Turán number of the cube Q₃ is at least (1/2 − ε)n^(3/2) for
+    all sufficiently large n. For positive m dividing positive n, the Davenport constant of Cₘ × Cₙ
+    is m + n − 1.
+  authors:
+  - MelQiao
+  responsible_maintainers:
+  - MelQiao
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 05C63
+  - 05C35
+  - 11B30
+sources:
+- title: On set-systems having large chromatic number and not containing prescribed subsystems
+  type: paper
+  id: https://users.renyi.hu/~p_erdos/1975-24.pdf#page=4
+  location: Theorem C, attributed there to Erdős and Hajnal
+  relationship: independently-proves
+  authors:
+  - Paul Erdős
+  - Fred Galvin
+  - András Hajnal
+- title: Erdős problem 576
+  type: web page
+  id: https://www.erdosproblems.com/576
+  location: Cube lower bound
+  relationship: independently-proves
+- title: Some extremal problems in graph theory
+  type: paper
+  id: https://www.renyi.hu/~p_erdos/1970-22.pdf#page=2
+  location: Page 378, equation (2) on four-cycles
+  relationship: background
+  authors:
+  - Paul Erdős
+  - Miklós Simonovits
+- title: A combinatorial problem on finite Abelian groups, II
+  type: paper
+  id: https://doi.org/10.1016/0022-314X(69)90037-7
+  location: Corollary 1.1
+  relationship: independently-proves
+  authors:
+  - John E. Olson
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/593.lean
+  relationship: adapts
+  note: Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0. The
+    README links each target at the revision used for the type checks. The Lean headers record source
+    revisions.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/437ddc26a28c63961a93c691a8fb7d20392bf975/proofs/Erdos593.erdos_593.lean#L4925
+  relationship: other
+  note: The shift graph argument there states an injectivity hypothesis. Its core argument also applies
+    to more general maps.
+- id: https://github.com/SamPetkov/Erdos593-formalization/blob/main/Erdos593/Graph/ShiftGraphHost.lean
+  relationship: other
+  note: Related shift graph work excludes short odd closed walks and bounds the chromatic number from
+    below.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/576.lean
+  relationship: adapts
+  note: Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0. The
+    README links each target at the revision used for the type checks. The Lean headers record source
+    revisions.
+- id: https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos765.lean#L24
+  relationship: independent
+  note: The four-cycle asymptotic by Aristotle and Jeremy Tan Jie Rui also implies this lower bound
+    by containment. Here the construction proves the cube statement directly.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper/DavenportConstantRankThree.lean
+  relationship: adapts
+  note: Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0. The
+    README links each target at the revision used for the type checks. The Lean headers record source
+    revisions.
+- id: https://github.com/manthedan/lonely-runner-formal/blob/4e96069969e18d8c33ce60f6c7a7a7c1615c28e1/uniform-count/Solution.lean#L101
+  relationship: independent
+  note: Daniel Dubats’ plane_disjoint at ℓ = 1 implies the upper bound. This project also proves the
+    matching lower bound, the sublist conversion and the minimum equality.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  scope: The three results concern the graph variant of Erdős 593, the lower bound of Erdős 576 and
+    Olson's rank-two equality. The hypergraph classification, the sharp cube asymptotic and the rank-three
+    problem are outside this project. The counts concern Solution. Challenge contains one placeholder
+    per selected theorem.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and Mathlib
+  notes: MelQiao directed the project. OpenAI Codex wrote the new Lean proofs, adapted source material,
+    checked the declarations and prepared the project files and metadata.
+fidelity:
+  divergences: The project uses separate namespaces and local copies of the upstream definitions.
+    It preserves the universe parameter on the graph in Erdős 593, non-induced containment in Erdős
+    576 and the list formulation with repetitions in the Davenport problem. The README maps all three
+    declarations to their sources.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Codex agents reviewed the component proofs. The individual projects were checked against
+    the upstream types in separate Lean imports before bundling. No human review is claimed.

@@ -24,6 +24,8 @@ on:
           - Erdos593Odd
           - Erdos576Lower
           - DavenportRankTwo
+          - CombinatoricsBounds
+          - GeometryBounds
 
 permissions:
   contents: read

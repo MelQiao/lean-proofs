@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos956Upper.erdos_956.variants.erdos_pach_upper",
+    "LPZPlane.erdos_1208.variants.upper_bound_plane_lpz",
+    "LPZPlane.erdos_1208.variants.planar_exponent",
+    "KoldobskyLower.koldobsky_discrete_slicing_lower_bound",
+    "KoldobskyUpper.koldobsky_discrete_slicing_freyer_henk"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,186 @@
+-- Adapted module imports to the local Solution tree. See Solution/NOTICE.
+/-
+Copyright (c) 2026 Naganori Yamaguchi (https://github.com/n-yamaguchi-0729). All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Naganori Yamaguchi (assisted by OpenAI Codex)
+-/
+
+module
+
+public import Solution.Nyll.ValuedFieldTheory.LocalField.NormUnitsBaseChange
+public import Solution.Nyll.ClassFieldTheory.LocalClassFieldTheory.ClassFormation.ArchimedeanNormQuotient
+public import Solution.Nyll.ClassFieldTheory.AlgebraicNumberTheory.Idele.NormApproximation.InfinitePlaces
+public import Solution.Nyll.ClassFieldTheory.AlgebraicNumberTheory.Idele.Extension.LocalComponent
+public import Solution.Nyll.ValuedFieldTheory.Valuation.AbsoluteValue.Completion
+public import Solution.Nyll.ValuedFieldTheory.Valuation.Completion.FiniteLocalization
+
+/-!
+# The norm image of an archimedean tensor factor
+
+For a finite Galois extension `L / K`, the determinant-norm image on
+`K_v ⊗[K] L` is the field-norm subgroup of any completion of `L` above
+the infinite place `v`.  This is the archimedean counterpart of the
+finite-place tensor-norm comparison.
+-/
+
+
+
+@[expose] public section
+
+open scoped NumberField TensorProduct
+
+attribute [local instance] AbsoluteValue.Completion.algebraOfLiesOver
+open NumberField
+
+noncomputable section
+
+universe u v
+
+open LocalClassFieldTheory
+
+open LocalFieldTheory
+
+variable {K : Type u} {L : Type v}
+    [Field K] [NumberField K]
+    [Field L] [NumberField L] [Algebra K L]
+    [IsGalois K L]
+
+/-- The determinant-norm image on the actual archimedean tensor factor
+is the field-norm subgroup of any completion above the base place. -/
+theorem infiniteTensorNormSubgroup_eq_localNormSubgroup
+    (v : InfinitePlace K) (w : InfinitePlace L)
+    (hw : w.comap (algebraMap K L) = v) :
+    let : w.1.LiesOver v.1 :=
+      ⟨congrArg (fun q : InfinitePlace K => q.1) hw⟩
+    infiniteTensorNormSubgroup (K := K) (L := L) v =
+      localNormSubgroup v.Completion w.Completion := by
+  intro sharedOwner1
+  let u :=
+    infinitePlaceAbsoluteValueExtension v w hw
+  let hL :=
+    AbsoluteValue.extensionCompletionAlgebra
+      (K := K) u.1
+  let : SMul K u.1.Completion :=
+    hL.toSMul
+  let : Algebra v.1.Completion u.1.Completion :=
+    AbsoluteValue.completionAlgebra v.1 u.1 u.2
+  let : Algebra v.1.Completion w.1.Completion :=
+    AbsoluteValue.completionAlgebra v.1 w.1
+      (infinitePlaceAbsoluteValueExtension v w hw).2
+  let E :=
+    AlgebraicNumberTheory.Valuations.LocalizedCompletion v.1 u
+  let : Module.Finite v.1.Completion E :=
+    AlgebraicNumberTheory.Valuations.localizedCompletionModuleFinite
+      v.1 v.isNontrivial u
+  let eVField :
+      v.Completion ≃+* v.1.Completion :=
+    (infinitePlaceCompletionAlgEquiv
+      (K := K) v).toRingEquiv
+  let eWField :
+      w.Completion ≃+* w.1.Completion :=
+    (infinitePlaceCompletionAlgEquiv
+      (K := L) w).toRingEquiv
+  let eVUnits :
+      v.Completionˣ ≃* v.1.Completionˣ :=
+    Units.mapEquiv eVField.toMulEquiv
+  let eTensorUnits :
+      (v.Completion ⊗[K] L)ˣ ≃*
+        (LocalTensorAlgebra (L := L) v.1)ˣ :=
+    infinitePlaceLocalTensorUnitsEquiv
+      (K := K) (L := L) v
+  have hTensorNorm
+      (z : (v.Completion ⊗[K] L)ˣ) :
+      eVUnits
+          (infiniteTensorDetNorm
+            (K := K) (L := L) v z) =
+        localTensorDetNorm
+          (K := K) (L := L) v.1
+          (eTensorUnits z) := by
+    apply Units.ext
+    change
+      eVField
+          (Algebra.norm v.Completion
+            (z : v.Completion ⊗[K] L)) =
+        Algebra.norm v.1.Completion
+          (infinitePlaceLocalTensorAlgEquiv
+            (K := K) (L := L) v
+            (z : v.Completion ⊗[K] L))
+    exact
+      _root_.map_norm_tensorProduct_baseChange
+        (K := K) (L := L)
+        (infinitePlaceCompletionAlgEquiv
+          (K := K) v).toAlgHom
+        (z : v.Completion ⊗[K] L)
+  have hTensorTransport :
+      infiniteTensorNormSubgroup
+          (K := K) (L := L) v =
+        (localTensorNormSubgroup
+          (K := K) (L := L) v.1).map
+            eVUnits.symm.toMonoidHom := by
+    ext x
+    constructor
+    · rintro ⟨z, rfl⟩
+      refine
+        ⟨localTensorDetNorm
+            (K := K) (L := L) v.1
+            (eTensorUnits z),
+          ⟨eTensorUnits z, rfl⟩, ?_⟩
+      apply eVUnits.injective
+      change
+        eVUnits
+            (eVUnits.symm
+              (localTensorDetNorm
+                (K := K) (L := L) v.1
+                (eTensorUnits z))) =
+          eVUnits
+            (infiniteTensorDetNorm
+              (K := K) (L := L) v z)
+      rw [eVUnits.apply_symm_apply]
+      exact (hTensorNorm z).symm
+    · rintro ⟨_, ⟨z, rfl⟩, rfl⟩
+      refine ⟨eTensorUnits.symm z, ?_⟩
+      apply eVUnits.injective
+      change
+        eVUnits
+            (infiniteTensorDetNorm
+              (K := K) (L := L) v
+              (eTensorUnits.symm z)) =
+          eVUnits
+            (eVUnits.symm
+              (localTensorDetNorm
+                (K := K) (L := L) v.1 z))
+      rw [hTensorNorm, eTensorUnits.apply_symm_apply,
+        eVUnits.apply_symm_apply]
+  let eLocalized :
+      E ≃ₐ[v.1.Completion] w.1.Completion :=
+    AlgebraicNumberTheory.Valuations.localizedCompletionEquivCompletion
+      v.1 v.isNontrivial u
+  let eBase :
+      v.1.Completion ≃+* v.Completion :=
+    eVField.symm
+  let eExtension :
+      E ≃+* w.Completion :=
+    eLocalized.toRingEquiv.trans eWField.symm
+  have hLocalized (x : v.1.Completion) :
+      eExtension (algebraMap v.1.Completion E x) =
+        AbsoluteValue.completionMap v.1 u.1 u.2 x := by
+    change eWField.symm (eLocalized (algebraMap v.1.Completion E x)) = _
+    rw [eLocalized.commutes]; rfl
+  let : Algebra v.Completion w.Completion :=
+    AbsoluteValue.Completion.algebraOfLiesOver v.1 w.1
+  have hCompatible :
+      RingHom.comp
+          (algebraMap v.Completion w.Completion)
+          eBase =
+        RingHom.comp eExtension
+          (algebraMap v.1.Completion E) := by
+    apply RingHom.ext
+    intro x
+    change algebraMap v.Completion w.Completion (eBase x) =
+      eExtension (algebraMap v.1.Completion E x)
+    rw [hLocalized, AbsoluteValue.Completion.algebraMap_apply_of_liesOver v.1 w.1]; rfl
+  have hNormTransport := localNormSubgroup_map_ringEquiv eBase eExtension hCompatible
+  rw [hTensorTransport,
+    localTensorNormSubgroup_eq_localNormSubgroup
+      (K := K) (L := L) v.1 u v.isNontrivial]
+  exact hNormTransport

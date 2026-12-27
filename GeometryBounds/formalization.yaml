@@ -1,0 +1,146 @@
+version: v0.4
+project:
+  name: Planar distances and lattice sections in discrete geometry
+  description: We formalize five statements about extremal counts in Euclidean space. Among n disjoint
+    translates of one nonempty compact convex set in the plane, at most O(n^(4/3)) pairs have minimum
+    distance one. For planar n-point sets, the minimum possible size of a largest distinct-distance
+    subset is O(n^(1/2 − δ)) for some fixed δ > 0, ruling out an exponent tending to 1/2. For origin-symmetric
+    convex bodies in dimension n ≥ 2 whose integer points span the space, the discrete slicing factor
+    admits a linear lower bound and an O(n³(log n)²) upper bound.
+  authors:
+  - MelQiao
+  responsible_maintainers:
+  - MelQiao
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  msc2020:
+  - 52C10
+  - 52C07
+sources:
+- title: Variations on the theme of repeated distances
+  type: paper
+  id: https://doi.org/10.1007/BF02122780
+  location: 1990, upper bound for disjoint translates
+  relationship: independently-proves
+  authors:
+  - Paul Erdős
+  - János Pach
+- title: Erdős problem 956
+  type: web page
+  id: https://www.erdosproblems.com/956
+  location: Upper bound
+  relationship: background
+- title: The Minkowski grid has robustly many repeated distances
+  type: paper
+  id: https://arxiv.org/abs/2607.05374v1
+  location: Corollary 3(3), planar case
+  relationship: adapts
+  authors:
+  - Sungchul Lee
+  - Cosmin Pohoata
+  - Daniel G. Zhu
+- title: A discrete version of Koldobsky's slicing inequality
+  type: paper
+  id: https://arxiv.org/abs/1511.02702
+  location: Unit cross-polytope example, pp. 7 and 11
+  relationship: formalizes
+  authors:
+  - Matthew Alexander
+  - Martin Henk
+  - Artem Zvavitch
+- title: Polynomial bounds in Koldobsky's discrete slicing problem
+  type: paper
+  id: https://arxiv.org/abs/2303.15976
+  location: Corollary 1.2
+  relationship: independently-proves
+  authors:
+  - Ansgar Freyer
+  - Martin Henk
+- title: A note on Koldobsky's lattice slicing inequality
+  type: paper
+  id: https://arxiv.org/abs/1608.04945
+  location: Theorem 3.1
+  relationship: background
+  authors:
+  - Oded Regev
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/956.lean
+  relationship: adapts
+  note: Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0.
+    The README links each target at the revision used for the type checks. The Lean headers record
+    source revisions.
+- id: https://github.com/rbethencourt/erdos-1085-unit-distances-proof/tree/4b7cb0ba0856dcfec5817d2fc30ac48b666b3968
+  relationship: adapts
+  note: Three modules adapt Ryan Bethencourt’s crossing machinery under Apache 2.0. File headers
+    record the changes.
+- id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-04-000008&version=1
+  relationship: other
+  note: The selected results there concern lower bounds.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/1208.lean
+  relationship: adapts
+  note: Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0.
+    The README links each target at the revision used for the type checks. The Lean headers record
+    source revisions.
+- id: https://github.com/Drag0ndddd1118/jsp-001012-formalization/tree/2d0d10be8137304330039c548106545db0ddd2e4
+  relationship: adapts
+  note: Qin Zhao’s Lean work on problem 1207 provides grid construction, number field, lattice, parameter
+    selection and sieve arguments.
+- id: https://github.com/n-yamaguchi-0729/SawinTotallyRealTowers/tree/0301b51ee19870f9d9483bae163d847049eda631
+  relationship: adapts
+  note: Naganori Yamaguchi’s tower development is included via Qin Zhao’s project. The Apache 2.0
+    notices and adjustments are recorded in Solution/NOTICE.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper/KoldobskyDiscreteSlicing.lean
+  relationship: adapts
+  note: Definitions and statements adapted from The Formal Conjectures Authors under Apache 2.0.
+    The README links each target at the revision used for the type checks. The Lean headers record
+    source revisions.
+- id: https://github.com/lluiseriksson/koldobsky-discrete-slicing-bounds/tree/57401252b8415094efb7c86d0e15d93f6efa2868
+  relationship: other
+  note: The accompanying manuscript states a cubic estimate. Its Lean files concern auxiliary discrete
+    results.
+- id: https://github.com/aadrianvv/kiwi-math-slopdrop/blob/e89d4a3912c078e21f8fd5851885930fe3a0ffa6/formalization/KiwiLean/R193DiscreteSlicingLower.lean#L667-L679
+  relationship: other
+  note: KiwiLean.R193.discreteSlicingLowerBound_real gives the same n/(2e) lower bound for the unit
+    cross-polytope in codimension one using finite sets of lattice points in real coordinates.
+- id: https://github.com/aadrianvv/kiwi-math-slopdrop/blob/e89d4a3912c078e21f8fd5851885930fe3a0ffa6/formalization/KiwiLean/R193ReverseVolumeSupplier.lean#L32-L43
+  relationship: other
+  note: KiwiLean.R193ReverseVolumeSupplier.lattice_slice gives a stronger linear upper bound for
+    the standard lattice in codimension one. Its interior assumption follows here from convexity,
+    symmetry and the spanning hypothesis.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  scope: This is the Erdős–Pach upper bound. The lower bounds for problem 956 are separate results.
+    The exponent statement follows from the planar upper bound. The precise order of growth and the
+    higher-dimensional cases remain outside the scope. This project proves the linear lower bound
+    and the Freyer–Henk polynomial upper bound for the standard integer lattice. It does not prove
+    a linear upper bound. The comparison with KiwiLean R193 is based on source inspection. No KiwiLean
+    code is imported or rebuilt. The counts concern the solution. Challenge contains one placeholder
+    per selected theorem.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and Mathlib
+  notes: MelQiao directed the project. OpenAI Codex wrote the new Lean proofs, adapted source material,
+    checked the declarations and prepared the project files and metadata.
+fidelity:
+  divergences: The Erdős–Pach proof extends Ryan Bethencourt’s crossing machinery to disjoint translates.
+    The planar distinct-distance argument uses the Minkowski grid and sieve adapted from work on
+    Erdős 1207, with a bound of two ordered pairs per distance on the chosen subset. See Solution/NOTICE
+    for the sources. For slicing, the lower bound uses the unit cross-polytope and the upper proof
+    adapts an argument inspired by Regev. Intermediate estimates give an n³ factor, but the selected
+    theorem retains the logarithm in the Freyer–Henk corollary. We make no priority claim.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Codex agents reviewed the component proofs. Each component was checked against upstream
+    types in separate Lean imports before bundling. No human review is claimed.
